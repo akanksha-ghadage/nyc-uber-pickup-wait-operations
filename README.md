@@ -8,7 +8,7 @@ This portfolio project identifies where long waits affected enough reported Uber
 
 ![JFK day-by-hour delay heatmap and weekly comparison against Queens peers](charts/hotspot_profile.png)
 
-[View the wait distribution](charts/wait_distribution.png) · [Read the one-page recommendation](docs/operations_recommendation.pdf) · [Download the interactive preview](docs/dashboard_preview.html?raw=true) · [Inspect the hotspot CSV](data/hotspots.csv)
+[View the wait distribution](charts/wait_distribution.png) · [Read the one-page recommendation](docs/operations_recommendation.pdf) · [Get the interactive preview](docs/dashboard_preview.html) · [Read the SQL](sql/analysis.sql) · [Inspect the hotspot CSV](data/hotspots.csv)
 
 ## What this project demonstrates
 
@@ -18,13 +18,13 @@ This portfolio project identifies where long waits affected enough reported Uber
 
 ## Use the Power BI report
 
-Open **`power_bi/Uber Pickup Wait Operations.pbip`** in Power BI Desktop on Windows. Keep the neighboring report and semantic-model folders with it. Select **Home → Refresh** on first open if the report needs to load its embedded data. The project uses the enhanced Power BI report format and an imported semantic model. It contains the SQL snapshots, so Dashboard refresh needs no raw Parquet file, gateway or credentials. [Power BI project format](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview) · [Power BI Desktop requirements](https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop)
+Open **`power_bi/Uber Pickup Wait Operations.pbip`** in Power BI Desktop on Windows. Keep the neighboring report and semantic-model folders with it. On a fresh download, select **Home → Refresh** to load the embedded data. The project uses the enhanced Power BI report format and an imported semantic model. It contains the SQL snapshots, so Dashboard refresh needs no raw Parquet file, gateway or credentials. [Power BI project format](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview) · [Power BI Desktop requirements](https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop)
 
 - Clear the filters to see the January-wide figures. Use **Borough**, **Pickup zone** and **Period** to see a borough, a named zone, or one January week slice. When changing borough with a zone selected, clear the existing zone if needed.
 - The KPI cards show the completed-trip count, valid denominator, median, P90, delay share and delayed-trip count. Each percentile was computed from the individual valid waits in the exact scope and period. The report does not average percentiles.
 - The heatmap shows pickup day (Mon–Sun) by local pickup hour. Its color shows delay share, with blanks below 30 valid trips. The hotspot table shows the delayed count, the valid denominator, the delay share and the matched-borough share side by side.
 - The monthly table ranks January candidates by delayed trips. In a week-only view, it reranks the January candidates with at least 100 valid trips in that week. Ranks may skip after a borough or zone filter because they refer to the selected period's unfiltered shortlist. Recurrence always refers to January.
-- The [offline preview](docs/dashboard_preview.html) uses the same SQL data and runs in a browser when opened locally. On GitHub, download the HTML source and open the downloaded file.
+- The [offline preview](docs/dashboard_preview.html) uses the same SQL data and runs in a browser when opened locally. On the preview file page, click **Download raw file** (the download arrow), then open the downloaded HTML in your browser.
 
 ### Check the results in Power BI Desktop
 
