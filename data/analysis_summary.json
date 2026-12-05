@@ -1,0 +1,94 @@
+{
+  "sources": {
+    "fhvhv_tripdata_2025-01.parquet": {
+      "bytes": 491076642,
+      "sha256": "fcdef276f4e9887f2beab30590165cdea74caef50a1313d71fa01ff6afacca3a"
+    },
+    "taxi_zone_lookup.csv": {
+      "bytes": 12331,
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+    }
+  },
+  "all_provider_file_rows": 20405666,
+  "scope": {
+    "provider_file_rows": 15356455,
+    "missing_pickup_unassignable": 0,
+    "pickups_outside_month": 0
+  },
+  "settings": {
+    "provider": "HV0003",
+    "pickup_start": "2025-01-01T00:00:00.000",
+    "pickup_end": "2025-02-01T00:00:00.000",
+    "delay_us": 600000000,
+    "extreme_us": 3600000000,
+    "month_min": 500,
+    "week_min": 100,
+    "peer_min": 100,
+    "share_floor": 0.15,
+    "min_recurring_weeks": 3,
+    "heat_min": 30
+  },
+  "quality": {
+    "completed_trips": 15356455,
+    "missing_request": 0,
+    "negative_wait": 120967,
+    "valid_trips": 15235488,
+    "missing_zone": 0,
+    "unmatched_zone": 0,
+    "placeholder_zone": 528,
+    "both_timing_and_zone_unusable": 12,
+    "valid_timing_unusable_zone": 516,
+    "extreme_trips": 682,
+    "zero_wait_trips": 169,
+    "delayed_trips": 810950,
+    "max_wait_minutes": 178.35
+  },
+  "sensitivity": {
+    "valid_trips": 15235488,
+    "delayed_trips": 810950,
+    "delay_share": 0.053227701009643,
+    "median_wait_min": 3.8,
+    "p90_wait_min": 8.033333333333333,
+    "valid_without_extremes": 15234806,
+    "delayed_without_extremes": 810268,
+    "share_without_extremes": 0.053185317883273,
+    "median_without_extremes": 3.8,
+    "p90_without_extremes": 8.033333333333333
+  },
+  "ranking": {
+    "all_mapped_slots": 12298,
+    "volume_qualified_slots": 7483,
+    "baseline_hotspots": 149,
+    "sensitivity_hotspots": 149,
+    "hotspots_lost": 0,
+    "hotspots_gained": 0,
+    "reordered_hotspots": 9
+  },
+  "priority_hotspot": {
+    "hotspot_rank": 1,
+    "zone_id": 132,
+    "zone_name": "JFK Airport",
+    "borough": "Queens",
+    "day_type": "Weekday",
+    "pickup_hour": 21,
+    "time_band": "Weekday 21:00–22:00",
+    "completed_trips": 15209,
+    "valid_trips": 15207,
+    "delayed_trips": 5675,
+    "delay_share": 0.373183402380483,
+    "median_wait_min": 8.7,
+    "p90_wait_min": 15.0,
+    "peer_valid_trips": 92873,
+    "peer_delayed_trips": 7745,
+    "peer_delay_share": 0.083393451272167,
+    "weeks_pattern": 5,
+    "weeks_comparable": 5,
+    "extreme_trips": 45,
+    "delay_share_without_extremes": 0.371323044453238,
+    "peer_share_without_extremes": 0.083344101305078,
+    "hotspot_rank_without_extremes": 1,
+    "weeks_pattern_without_extremes": 5
+  },
+  "validated_zone_hours": 3,
+  "report_heat_rows": 234624
+}

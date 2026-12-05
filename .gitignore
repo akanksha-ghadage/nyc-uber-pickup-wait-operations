@@ -1,0 +1,10 @@
+/raw/
+/.venv/
+/.schema-cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+**/.pbi/
+*.duckdb
+*.duckdb.wal
+*.pbix

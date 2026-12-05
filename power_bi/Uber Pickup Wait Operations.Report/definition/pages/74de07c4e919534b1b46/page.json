@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "74de07c4e919534b1b46",
+  "displayName": "Pickup operations",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 930,
+  "visualInteractions": [
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "5e60ff5ac0ec0f50caa9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "2c039ac0dd93da7ddc9e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "543e33c48b3c23d3b3ef",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "514cb13f603464f97849",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "24385ca3dfc2066391cd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "b6595b641b90d8f0d5cd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "43772a642995fa37de08",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "3547735a227af94b9a62",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "aa5a4cb477c69295979b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "d0916afb2c4a04583dd2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "117924a4b06255a71e57",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5a2a0ed9aa3ab7d82b53",
+      "target": "ab5aa97074c454a06320",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "5e60ff5ac0ec0f50caa9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "2c039ac0dd93da7ddc9e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "543e33c48b3c23d3b3ef",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "514cb13f603464f97849",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "24385ca3dfc2066391cd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "b6595b641b90d8f0d5cd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "43772a642995fa37de08",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "3547735a227af94b9a62",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "aa5a4cb477c69295979b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "d0916afb2c4a04583dd2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "5a2a0ed9aa3ab7d82b53",
+      "type": "NoFilter"
+    },
+    {
+      "source": "117924a4b06255a71e57",
+      "target": "ab5aa97074c454a06320",
+      "type": "NoFilter"
+    }
+  ],
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EFF5F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

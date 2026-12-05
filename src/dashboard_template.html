@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uber pickup wait operations</title>
+<style>
+:root{color-scheme:light;--ink:#18313a;--muted:#4c646d;--teal:#19776c;--paper:#eff5f2;--line:#d6e5df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:32px clamp(14px,3.5vw,48px)}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,3vw,42px);letter-spacing:-.045em;line-height:1.14;margin-bottom:8px}
+h2{font-size:19px;letter-spacing:-.02em;margin:0 0 4px}
+header{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:end;margin-bottom:22px}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+label{display:grid;gap:4px;font-size:12px;font-weight:700}
+select{font:inherit;background:#fff;border:1px solid #abc3b8;padding:.55em;color:inherit;border-radius:6px;max-width:240px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tile,.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.tile span{display:block;font-size:12px;font-weight:700}
+.tile strong{display:block;margin:3px 0;font-size:clamp(18px,2.05vw,30px);line-height:1.4;color:var(--teal);letter-spacing:-.03em}
+small,.muted{color:var(--muted)}
+.panel{margin-bottom:14px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0;color:var(--muted);font-size:12px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;background:var(--fill);border:1px solid var(--line);margin-right:4px}
+.scroll{overflow:auto;margin-top:9px}
+#ranks{max-height:385px}
+table{border-collapse:separate;border-spacing:0;font-size:13px;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:#e9f3ee;font-weight:700}
+td,th{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line)}
+#ranks th{position:sticky;top:0;z-index:1}
+#ranks tr:nth-child(even) td{background:#f5f9f7}
+td.number,th.number{text-align:right}
+#heat th,#heat td{text-align:center;padding:6px 5px;min-width:34px}
+#heat td{border:1px solid white;font-size:11px;font-weight:650}
+#heat th:first-child{position:sticky;left:0;z-index:1}
+.cell-0{background:#ecf5ef}.cell-1{background:#cfe9dc}.cell-2{background:#aed9ca}.cell-3{background:#79baa5}
+a{color:var(--teal)}footer{color:var(--muted);font-size:12px}
+@media(max-width:1010px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:440px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.panel{padding:11px}}
+</style>
+<main>
+<header>
+  <div><h1>Uber pickup wait operations</h1><p class="muted">NYC TLC reported trips, January 2025 · Local pickup time</p></div>
+  <div class="filters">
+    <label>Borough<select id="borough"></select></label>
+    <label>Pickup zone<select id="zone"></select></label>
+    <label>Period<select id="period"></select></label>
+  </div>
+</header>
+<section class="kpis" aria-label="Pickup KPIs" aria-live="polite">
+  <div class="tile"><span>Completed trips</span><strong id="completed"></strong><small>Reported pickups</small></div>
+  <div class="tile"><span>Valid timing records</span><strong id="valid"></strong><small>Delay-share denominator</small></div>
+  <div class="tile"><span>Median wait (min)</span><strong id="median"></strong><small>50th percentile</small></div>
+  <div class="tile"><span>90th-percentile wait (min)</span><strong id="p90"></strong><small>90% waited this long or less</small></div>
+  <div class="tile"><span>Delay share</span><strong id="share"></strong><small id="denominator"></small></div>
+  <div class="tile"><span>Trips delayed</span><strong id="delayed"></strong><small>Waits over 10 minutes</small></div>
+</section>
+<section class="panel">
+  <h2 id="heat-title"></h2>
+  <p class="muted">Share of valid waits over 10 minutes. Hover a cell for the counts.</p>
+  <div class="legend">
+    <span style="--fill:#ecf5ef">Under 10%</span><span style="--fill:#cfe9dc">10–19.9%</span>
+    <span style="--fill:#aed9ca">20–34.9%</span><span style="--fill:#79baa5">35% or more</span>
+    <span style="--fill:#fff">Fewer than 30 valid trips</span>
+  </div>
+  <div class="scroll" id="heat"></div>
+</section>
+<section class="panel">
+  <h2>Recurring pickup hotspots ranked by delayed trips</h2>
+  <p class="muted">The January shortlist uses ≥500 valid trips, ≥15% delayed and an above-borough share in ≥3 comparable weeks. A week needs ≥100 valid trips in both the slot and the comparison. The table scrolls.</p>
+  <div class="scroll" id="ranks"></div>
+</section>
+<footer>Project assumption: a delay exceeds 10 minutes. Borough peers exclude the focal zone and match the pickup time band. The data cover reported trips and do not include cancelled requests. <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC TLC Trip Record Data</a></footer>
+</main>
+<script id="snapshot" type="application/json">__SNAPSHOT__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("snapshot").textContent);
+const el = name => document.getElementById(name);
+const text = (id, value) => {el(id).textContent = value;};
+const count = new Intl.NumberFormat("en-US");
+const decimal = new Intl.NumberFormat("en-US",{maximumFractionDigits:2,minimumFractionDigits:2});
+const pct = new Intl.NumberFormat("en-US",{style:"percent",maximumFractionDigits:2,minimumFractionDigits:2});
+const labels = new Map(data.zones.map(([id, borough, name]) => [id,{name,borough}]));
+const stats = new Map(data.kpi.map(([period,scope,...metrics]) => [period+"|"+scope,metrics]));
+const byScope = new Map();
+for (const [period,scope,day,hour,valid,delayed] of data.heat) {
+    const key = period+"|"+scope;
+    if (!byScope.has(key)) byScope.set(key, new Map());
+    byScope.get(key).set(day*24+hour,[valid,delayed]);
+}
+function option(value,name) {
+    const node = document.createElement("option");
+    node.value=value; node.textContent=name;
+    return node;
+}
+el("borough").append(option("","All boroughs"));
+for (const name of new Set(data.zones.map(z=>z[1]))) el("borough").append(option(name,name));
+for (const [key,label] of data.periods) el("period").append(option(key,label));
+
+function setZones() {
+    const borough = el("borough").value;
+    el("zone").replaceChildren(option("","All pickup zones"));
+    for (const [id,area,name] of data.zones) {
+        if (!borough || borough === area) el("zone").append(option(String(id),name));
+    }
+}
+function table(headers, target, numeric) {
+    const grid = document.createElement("table");
+    const header = grid.createTHead().insertRow();
+    headers.forEach((name,index) => {
+        const th = document.createElement("th");
+        th.scope="col";th.textContent=name;
+        if(numeric.includes(index)) th.className="number";
+        header.append(th);
+    });
+    el(target).replaceChildren(grid);
+    return grid.createTBody();
+}
+const fmt = (value,formatter) => value === null ? "" : formatter.format(value);
+function draw() {
+    const borough = el("borough").value, zone = el("zone").value, period = el("period").value;
+    const label = zone ? labels.get(Number(zone)).name : borough || "All reported pickup zones";
+    const scope = zone ? "Z:"+zone : borough ? "B:"+borough : "all";
+    const [completed=0,valid=0,delayed=0,median=null,p90=null] = stats.get(period+"|"+scope) ?? [];
+    text("completed",count.format(completed));
+    text("valid",count.format(valid));
+    text("delayed",count.format(delayed));
+    text("median",fmt(median,decimal));
+    text("p90",fmt(p90,decimal));
+    text("share",valid ? pct.format(delayed/valid) : "");
+    text("denominator",count.format(delayed)+" / "+count.format(valid)+" valid");
+    text("heat-title","Pickup-day × hour delay share | "+label);
+    const slots=byScope.get(period+"|"+scope) ?? new Map();
+    const heat=table(["Day",...Array.from({length:24},(_,hour)=>String(hour).padStart(2,"0"))],"heat",[]);
+    ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach((day,index) => {
+        const row=heat.insertRow(), head=document.createElement("th");
+        head.scope="row";head.textContent=day;row.append(head);
+        for(let hour=0;hour<24;hour++) {
+            const cell=row.insertCell();
+            const [n,delay]=slots.get((index+1)*24+hour) ?? [0,0];
+            cell.title=count.format(delay)+" delayed / "+count.format(n)+" valid trips";
+            if(n<30) continue;
+            const rate=delay/n;
+            cell.className="cell-"+(rate<.10?0:rate<.20?1:rate<.35?2:3);
+            cell.textContent=Math.round(100*rate)+"%";
+        }
+    });
+
+    const ranked=data.hotspots.filter(row=>row[0]===period &&
+        (!borough || labels.get(row[1]).borough===borough) && (!zone || row[1]===Number(zone)));
+    if(!ranked.length) {
+        text("ranks","No January shortlisted slots meet the selected filters.");
+        return;
+    }
+    const body=table(["Rank","Pickup zone","Day type","Pickup hour","Valid trips","Delayed trips",
+        "Delay share","Borough peers","Median min","P90 min","Recurring weeks"],"ranks",[0,4,5,6,7,8,9,10]);
+    for(const [,id,day,hour,n,delay,rate,medianWait,p90Wait,peer,weeks,comparable,rank] of ranked) {
+        const row=body.insertRow();
+        [rank,labels.get(id).name,day,hour,count.format(n),count.format(delay),fmt(rate,pct),
+            fmt(peer,pct),fmt(medianWait,decimal),fmt(p90Wait,decimal),weeks+" / "+comparable].forEach((value,i)=>{
+            const cell=row.insertCell();
+            cell.textContent=value;
+            if(i===0 || i>=4) cell.className="number";
+        });
+    }
+}
+el("borough").addEventListener("change",()=>{setZones();draw();});
+el("zone").addEventListener("change",draw);
+el("period").addEventListener("change",draw);
+setZones();
+draw();
+</script>
+</html>

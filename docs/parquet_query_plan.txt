@@ -1,0 +1,17 @@
+┌───────────────────────────┐
+│        READ_PARQUET       │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│      request_datetime     │
+│      pickup_datetime      │
+│        PULocationID       │
+│                           │
+│          Filters:         │
+│ hvfhs_license_num='HV0003'│
+│                           │
+│      ~4,081,133 rows      │
+└───────────────────────────┘
+

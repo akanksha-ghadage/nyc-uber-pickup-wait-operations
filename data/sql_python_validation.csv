@@ -1,0 +1,4 @@
+zone_id,zone_name,day_type,pickup_hour,sql_completed,python_completed,sql_valid,python_valid,sql_delayed,python_delayed,sql_delay_share,python_delay_share
+132,JFK Airport,Weekday,21,15209,15209,15207,15207,5675,5675,0.37318340238,0.37318340238
+138,LaGuardia Airport,Weekday,21,14804,14804,14775,14775,4428,4428,0.299695431472,0.299695431472
+161,Midtown Center,Weekday,21,14384,14384,14362,14362,2884,2884,0.200807686952,0.200807686952
